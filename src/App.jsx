@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { mintaIzinDanAmbilToken, dengarkanNotifikasiForeground } from './firebase'
 import PesanAI from './PesanAI'
+import PasangAplikasi from './PasangAplikasi'
 
 // Pembatalan permintaan. Pembatalnya disimpan di tingkat modul supaya
 // pembungkus fetch dan tombol stop berbagi satu benda yang sama, tanpa
@@ -687,6 +688,7 @@ function App() {
   if (!session) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: C.bg, fontFamily: 'sans-serif', padding: 20 }}>
+        <PasangAplikasi melayang />
         <div style={{ maxWidth: 340, width: '100%', textAlign: 'center' }}>
           <h1 style={{ fontFamily: 'Georgia, serif', color: C.text, marginBottom: 4 }}>Saitou-AI</h1>
           <p style={{ color: C.textSecondary, marginBottom: 28 }}>
@@ -776,7 +778,9 @@ function App() {
   }
 
   return (
-    <div style={{ display: 'flex', height: `${viewportHeight}px`, overflow: 'hidden', fontFamily: 'sans-serif', background: C.bg }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: `${viewportHeight}px`, overflow: 'hidden', fontFamily: 'sans-serif', background: C.bg }}>
+      <PasangAplikasi />
+      <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
 
       {showWelcome && (
         <div style={{
@@ -1211,6 +1215,7 @@ function App() {
             </button>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )
